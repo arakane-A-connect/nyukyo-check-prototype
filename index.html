@@ -868,7 +868,10 @@
             }
             canvas.width = width;
             canvas.height = height;
-            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            const context = canvas.getContext("2d");
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, width, height);
+            context.drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.src = event.target.result;
