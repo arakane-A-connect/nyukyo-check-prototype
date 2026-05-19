@@ -1,1 +1,1425 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>入居前確認アプリ 試作品</title><style>:root{--g:#1f6b3d;--g2:#2f7d4a;--bg:#fbfcfa;--line:#dce6df;--ink:#17201a;--muted:#65736b;--red:#d93025;--soft:#edf6ef;--shadow:0 14px 34px rgba(31,59,42,.14)}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}body.locked>:not(.gate){display:none!important}.gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#edf6ef,#fff 58%,#f7fbf8)}.gate-card{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px}.gate-card h1{margin:0 0 8px;color:var(--g);font-size:23px}.gate-card p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.7}.gate-card input{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:18px;letter-spacing:.08em}.gate-card button{width:100%;margin-top:10px;border:0;border-radius:10px;padding:13px 16px;color:#fff;background:var(--g);font-weight:850}.err{display:none;margin-top:10px;color:var(--red);font-size:13px;font-weight:800}header{background:var(--g);color:#fff;padding:17px 16px 14px}.wrap{width:min(860px,100%);margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}header h1{margin:0;font-size:22px}.sub{margin-top:4px;font-size:13px;opacity:.9}.badge{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 11px;font-weight:850;font-size:13px;background:rgba(255,255,255,.12);white-space:nowrap}main{padding:14px 12px 30px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 9px;text-align:left;color:var(--muted);font-weight:850;min-height:62px}.tab span{display:block;color:var(--ink);font-size:13px;margin-top:3px}.tab.active{background:var(--g2);border-color:var(--g2);color:#fff}.tab.active span{color:#fff}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.panel.active{display:block}.panel-head{padding:15px;border-bottom:1px solid var(--line);background:#f7faf8}h2{margin:0;font-size:18px}.help{color:var(--muted);font-size:13px;line-height:1.65;margin-top:6px}.body{padding:14px;display:grid;gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label span{display:block;color:var(--muted);font-size:13px;font-weight:850;margin-bottom:7px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:12px;outline:none}textarea{min-height:92px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.primary,.secondary,.danger,.ghost{border:0;border-radius:9px;padding:12px 14px;font-weight:850}.primary{background:var(--g2);color:#fff}.secondary{background:var(--soft);color:var(--g)}.danger{background:#fdecec;color:var(--red)}.ghost{background:transparent;color:#2364aa;padding-left:0;padding-right:0}.big{width:100%;padding:15px;font-size:16px}.photo-box{display:grid;place-items:center;min-height:220px;background:linear-gradient(180deg,#f6faf7,#eaf4ed);border:1px dashed #b9cabe;border-radius:10px;overflow:hidden;text-align:center;color:var(--muted)}.photo-box img{width:100%;height:260px;object-fit:cover;display:none}.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}.records{display:grid;gap:10px}.record{display:grid;grid-template-columns:92px 1fr;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.record img{width:92px;height:92px;object-fit:cover;border-radius:7px;background:var(--soft)}.record-title{font-weight:900;margin-bottom:4px}.meta{color:var(--muted);font-size:13px;line-height:1.6}.mini-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.mini-actions button{padding:8px 10px;font-size:13px}.floor-wrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:230px;background:#f2f5f3}.floor-wrap img{display:none;width:100%;max-height:520px;object-fit:contain;background:#111}.floor-empty{padding:44px 16px;text-align:center;color:var(--muted)}.pin{position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--red);border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}.pin span{rotate:45deg}.notice{background:#fff5cf;border-radius:9px;padding:11px 12px;color:#6b5200;font-size:13px;line-height:1.65}.report{display:grid;gap:12px}.report-header,.report-floor,.report-record,.signature{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;break-inside:avoid}.report-floor-box{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f2f5f3;min-height:180px}.report-floor-box img{display:none;width:100%;max-height:520px;object-fit:contain;background:#111}.report-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:999px;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px #111;color:#fff;display:grid;place-items:center;font-weight:900}.report-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:9px}.report-photo{border:1px solid var(--line);border-radius:9px;padding:6px;background:#fff;position:relative}.photo-num{position:absolute;top:8px;left:8px;min-width:34px;height:30px;border-radius:999px;background:var(--red);color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #111;display:grid;place-items:center;font-weight:900}.report-photo img{width:100%;height:auto;max-height:210px;object-fit:contain;border-radius:7px;background:var(--soft)}.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.signature{min-height:96px}.signature b{display:block;margin-bottom:34px}#photoInput,#floorInput,#jsonInput{display:none}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:#17201a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:850;transition:.22s;z-index:20;white-space:nowrap}.toast.show{transform:translateX(-50%) translateY(0)}@media(max-width:560px){.tabs,.grid2,.signature-grid{grid-template-columns:1fr}.record{grid-template-columns:78px 1fr}.record img{width:78px;height:78px}.report-photos{grid-template-columns:1fr 1fr}}@media print{header,.tabs,.panel:not(#step3),.actions,.mini-actions,.toast,.help{display:none!important}body{background:#fff}main{padding:0}.wrap{width:100%}#step3{display:block!important;border:0;box-shadow:none}.body{padding:12px 0}.report-floor{break-after:page}.report-photo img{max-height:150mm}}</style></head><body class="locked"><div class="gate" id="gate"><div class="gate-card"><h1>入居前確認アプリ 試作品</h1><p>閲覧用パスワードを入力してください。今日の日付を西暦8桁で入力すると開きます。例：20260519</p><input id="passwordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="西暦8桁"><button id="passwordButton" type="button">開く</button><div class="err" id="passwordError">パスワードが違います。今日の日付を西暦8桁で入力してください。</div></div></div><header><div class="wrap top"><div><h1>入居前確認</h1><div class="sub">写真を先に残して、あとで場所と説明を整え、最後に印刷します</div></div><div class="badge" id="countBadge">0件</div></div></header><main class="wrap"><nav class="tabs"><button class="tab active" onclick="showStep(1)">1<span>写真を保存</span></button><button class="tab" onclick="showStep(2)">2<span>間取りに印</span></button><button class="tab" onclick="showStep(3)">3<span>確認資料を印刷</span></button></nav><section class="panel active" id="step1"><div class="panel-head"><h2>ステップ1：写真と基本情報を保存</h2><div class="help">引越し当日はここだけでも十分です。概要や間取りの印はあとで付けられます。</div></div><div class="body"><div class="photo-box"><img id="photoPreview"><div class="empty" id="photoEmpty"><strong>写真を1枚追加</strong>傷・汚れ・設備の不具合などを撮ります</div></div><input id="photoInput" type="file" accept="image/*" capture="environment"><button class="primary big" onclick="pickPhoto()">写真を追加</button><div class="grid2"><label><span>項目名</span><input id="itemTitle" placeholder="例：洋室入口の床傷"></label><label><span>部屋・場所</span><select id="room"><option>玄関</option><option>キッチン</option><option>浴室</option><option>トイレ</option><option>洗面</option><option>リビング</option><option>洋室</option><option>和室</option><option>廊下</option><option>収納</option><option>ベランダ</option><option>その他</option></select></label><label><span>撮った日</span><input id="shotDate" type="date"></label><label><span>写真の角度</span><select id="angle"><option>全体</option><option>接写</option><option>別角度</option><option>設備全体</option><option>その他</option></select></label></div><label><span>概要メモ</span><textarea id="summary" placeholder="例：リビング入口の床に細い線傷。入居時からあり。"></textarea></label><button class="primary big" onclick="saveRecord()">保存する</button><div class="records" id="records"></div></div></section><section class="panel" id="step2"><div class="panel-head"><h2>ステップ2：間取りにポイントを打つ</h2><div class="help">写真記録を選んでから間取りをタップすると、その場所として保存されます。</div></div><div class="body"><div class="actions"><button class="secondary" onclick="pickFloor()">間取り画像を追加</button><button class="ghost" onclick="clearFloor()">間取りを消す</button><input id="floorInput" type="file" accept="image/*"></div><div class="floor-wrap" id="floorWrap" onclick="setPin(event)"><div class="floor-empty" id="floorEmpty">間取り画像を追加すると、ここにポイントを打てます</div><img id="floorImage"><div id="pins"></div></div><div class="notice">赤いピンの番号と、印刷資料の写真番号が対応します。</div><label><span>ポイントを付ける記録</span><select id="editRecord" onchange="renderPins()"></select></label></div></section><section class="panel" id="step3"><div class="panel-head"><h2>ステップ3：確認資料を印刷</h2><div class="help">物件名などを入れて、印刷またはPDF保存できます。</div></div><div class="body"><div class="grid2"><label><span>物件名</span><input id="propertyName" placeholder="例：日出ハイツ 101号室" oninput="saveInfo()"></label><label><span>入居者名</span><input id="tenantName" placeholder="例：荒金 亜弓" oninput="saveInfo()"></label><label><span>作成日</span><input id="createdDate" type="date" oninput="saveInfo()"></label><label><span>確認日</span><input id="signedDate" type="date" oninput="saveInfo()"></label></div><div class="actions"><button class="primary" onclick="window.print()">印刷 / PDF保存</button><button class="secondary" onclick="exportData()">データ保存</button><input id="jsonInput" type="file" accept="application/json" onchange="importData(event)"><button class="secondary" onclick="document.getElementById('jsonInput').click()">データ読込</button></div><div class="report" id="report"></div></div></section></main><div class="toast" id="toast"></div><script>const STORAGE='nyukyo-check-records-v2',FLOOR='nyukyo-check-floor-v2',INFO='nyukyo-check-info-v2';let selectedPhoto='',records=load(STORAGE,[]),floorImage=localStorage.getItem(FLOOR)||'';const $=id=>document.getElementById(id);function today(){return new Date().toISOString().slice(0,10)}function todayPassword(){const d=new Date();return String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}function unlock(){if($('passwordInput').value.trim()===todayPassword()){document.body.classList.remove('locked');$('gate').remove();sessionStorage.setItem('nyukyo-unlocked',todayPassword())}else{$('passwordError').style.display='block';$('passwordInput').select()}}$('passwordButton').addEventListener('click',unlock);$('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});if(sessionStorage.getItem('nyukyo-unlocked')===todayPassword()){document.body.classList.remove('locked');$('gate').remove()}function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}function save(){localStorage.setItem(STORAGE,JSON.stringify(records));renderAll()}function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}function showStep(n){document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===n-1));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$('step'+n).classList.add('active');if(n===3)renderReport();window.scrollTo({top:0,behavior:'smooth'})}function pickPhoto(){$('photoInput').click()}$('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{selectedPhoto=r.result;$('photoPreview').src=selectedPhoto;$('photoPreview').style.display='block';$('photoEmpty').style.display='none'};r.readAsDataURL(f);e.target.value=''});function saveRecord(){if(!selectedPhoto){toast('先に写真を追加してください');return}const id=String(Date.now());records.unshift({id,photo:selectedPhoto,title:$('itemTitle').value.trim()||$('room').value,room:$('room').value,date:$('shotDate').value||today(),angle:$('angle').value,summary:$('summary').value.trim(),pin:null});selectedPhoto='';$('photoPreview').removeAttribute('src');$('photoPreview').style.display='none';$('photoEmpty').style.display='block';$('itemTitle').value='';$('summary').value='';$('shotDate').value=today();save();toast('保存しました')}function recordCard(r,i){const pin=r.pin?`図面ポイント：${r.pin.x}% / ${r.pin.y}%`:'図面ポイント：未設定';const el=document.createElement('article');el.className='record';el.innerHTML=`<img src="${r.photo}"><div><div class="record-title">P${i+1} ${esc(r.title)}</div><div class="meta">${esc(r.room)} / ${esc(r.date)} / ${esc(r.angle)}</div><div class="meta">${pin}</div><div class="meta">${r.summary?esc(r.summary):'概要：未入力'}</div><div class="mini-actions"><button class="secondary" onclick="selectForPin('${r.id}')">間取りに印</button><button class="danger" onclick="deleteRecord('${r.id}')">削除</button></div></div>`;return el}function renderRecords(){$('countBadge').textContent=records.length+'件';$('records').innerHTML='';if(!records.length)$('records').innerHTML='<div class="help">まだ写真はありません。</div>';records.forEach((r,i)=>$('records').appendChild(recordCard(r,i)));const s=$('editRecord'),cur=s.value;s.innerHTML='';records.forEach((r,i)=>{const o=document.createElement('option');o.value=r.id;o.textContent=`P${i+1} ${r.title}`;s.appendChild(o)});if(records.some(r=>r.id===cur))s.value=cur}function deleteRecord(id){if(!confirm('この記録を削除しますか？'))return;records=records.filter(r=>r.id!==id);save()}function selectForPin(id){showStep(2);$('editRecord').value=id;renderPins()}function pickFloor(){$('floorInput').click()}$('floorInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{floorImage=r.result;localStorage.setItem(FLOOR,floorImage);renderFloor()};r.readAsDataURL(f);e.target.value=''});function clearFloor(){if(!confirm('間取り画像を消しますか？'))return;floorImage='';localStorage.removeItem(FLOOR);records.forEach(r=>r.pin=null);save();renderFloor()}function renderFloor(){const img=$('floorImage'),empty=$('floorEmpty');if(floorImage){img.src=floorImage;img.style.display='block';empty.style.display='none'}else{img.removeAttribute('src');img.style.display='none';empty.style.display='block'}renderPins()}function setPin(e){if(!floorImage||e.target.closest('.pin'))return;const rec=records.find(r=>r.id===$('editRecord').value);if(!rec){toast('先に記録を選んでください');return}const rect=$('floorImage').getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)return;rec.pin={x:Math.round(((e.clientX-rect.left)/rect.width)*1000)/10,y:Math.round(((e.clientY-rect.top)/rect.height)*1000)/10};save();toast('ポイントを保存しました')}function renderPins(){const box=$('pins');box.innerHTML='';if(!floorImage)return;records.forEach((r,i)=>{if(!r.pin)return;const p=document.createElement('div');p.className='pin';p.style.left=r.pin.x+'%';p.style.top=r.pin.y+'%';p.innerHTML='<span>'+(i+1)+'</span>';box.appendChild(p)})}function saveInfo(){localStorage.setItem(INFO,JSON.stringify({propertyName:$('propertyName').value,tenantName:$('tenantName').value,createdDate:$('createdDate').value,signedDate:$('signedDate').value}));renderReport()}function loadInfo(){const v=load(INFO,{});$('propertyName').value=v.propertyName||'';$('tenantName').value=v.tenantName||'';$('createdDate').value=v.createdDate||today();$('signedDate').value=v.signedDate||''}function renderReport(){const info=load(INFO,{});const pins=records.map((r,i)=>r.pin?`<div class="report-pin" style="left:${r.pin.x}%;top:${r.pin.y}%">${i+1}</div>`:'').join('');const photos=records.map((r,i)=>`<article class="report-record"><div class="record-title">P${i+1} ${esc(r.title)}</div><div class="meta">${esc(r.room)} / ${esc(r.date)} / ${esc(r.angle)}</div><div class="meta">${r.summary?esc(r.summary):'概要：未入力'}</div><div class="report-photos"><div class="report-photo"><div class="photo-num">${i+1}</div><img src="${r.photo}"></div></div></article>`).join('')||'<div class="help">記録はまだありません。</div>';$('report').innerHTML=`<div class="report-header"><b>入居前確認資料</b><div class="meta">物件名：${esc(info.propertyName||'未入力')}</div><div class="meta">入居者名：${esc(info.tenantName||'未入力')}</div><div class="meta">作成日：${esc(info.createdDate||today())} / 確認日：${esc(info.signedDate||'')}</div></div><div class="report-floor"><h3>間取り図と確認ポイント</h3><div class="report-floor-box">${floorImage?`<img style="display:block" src="${floorImage}">${pins}`:'<div class="floor-empty">間取り画像は未登録です</div>'}</div></div><div class="report-list"><h3>写真記録</h3>${photos}</div><div class="signature-grid"><div class="signature"><b>入居者署名</b></div><div class="signature"><b>管理会社・貸主確認</b></div></div>`}function exportData(){const data={app:'nyukyo-check-prototype',exportedAt:new Date().toISOString(),info:load(INFO,{}),floorImage,records};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='nyukyo-check-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);records=d.records||[];floorImage=d.floorImage||'';localStorage.setItem(STORAGE,JSON.stringify(records));if(floorImage)localStorage.setItem(FLOOR,floorImage);if(d.info)localStorage.setItem(INFO,JSON.stringify(d.info));loadInfo();renderAll();toast('読み込みました')}catch{toast('読み込めませんでした')}};r.readAsText(f);e.target.value=''}function renderAll(){renderRecords();renderFloor();renderReport()}function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}$('shotDate').value=today();loadInfo();renderAll();</script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入居前確認 試作品</title>
+  <style>
+    :root {
+      --ink: #17201a;
+      --muted: #65736b;
+      --line: #dce6df;
+      --paper: #fbfcfa;
+      --soft: #edf6ef;
+      --green: #2f7d4a;
+      --green-dark: #1f5f36;
+      --blue: #245f9f;
+      --amber: #fff5cf;
+      --red: #e60000;
+      --white: #fff;
+      --shadow: 0 10px 28px rgba(31, 59, 42, .12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    header {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 18px 16px 14px;
+    }
+    .wrap { width: min(760px, 100%); margin: 0 auto; }
+    .top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 21px; letter-spacing: 0; }
+    .sub { margin-top: 4px; font-size: 13px; opacity: .88; line-height: 1.5; }
+    .badge {
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-weight: 800;
+      font-size: 13px;
+      background: rgba(255,255,255,.12);
+      white-space: nowrap;
+    }
+
+    main { padding: 14px 12px 28px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .step-tab {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: left;
+      color: var(--muted);
+      font-weight: 850;
+      min-height: 62px;
+    }
+    .step-tab span {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      margin-top: 3px;
+      font-weight: 850;
+    }
+    .step-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+    .step-tab.active span { color: var(--white); }
+
+    .panel {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel.active { display: block; }
+    .panel-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      background: #f7faf8;
+    }
+    h2 { margin: 0; font-size: 18px; }
+    .help { color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 6px; }
+    .body { padding: 14px; display: grid; gap: 14px; }
+
+    .photo-box {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      background: linear-gradient(180deg, #f6faf7, #eaf4ed);
+      border: 1px dashed #b9cabe;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      color: var(--muted);
+    }
+    .photo-box img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: none;
+    }
+    .empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label span, .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 7px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 12px;
+      outline: none;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(47, 125, 74, .13);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .primary, .secondary, .danger, .ghost {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-weight: 850;
+    }
+    .primary { background: var(--green); color: var(--white); }
+    .secondary { background: var(--soft); color: var(--green-dark); }
+    .danger { background: #fdecec; color: var(--red); }
+    .ghost { background: transparent; color: var(--blue); padding-left: 0; padding-right: 0; }
+    .primary.big { width: 100%; padding: 15px; font-size: 16px; }
+
+    .records {
+      display: grid;
+      gap: 10px;
+    }
+    .record {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--white);
+    }
+    .record img {
+      width: 92px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--soft);
+    }
+    .record-title { font-weight: 900; margin-bottom: 4px; }
+    .meta { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .mini-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .mini-actions button { padding: 8px 10px; font-size: 13px; }
+
+    .floor-wrap {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .floor-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #fff;
+    }
+    .floor-empty {
+      padding: 42px 16px;
+      min-height: 230px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50% 50% 50% 0;
+      rotate: -45deg;
+      background: var(--red);
+      border: 2px solid white;
+      box-shadow: 0 3px 10px rgba(0,0,0,.3);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .pin:active { cursor: grabbing; }
+    .pin.selected {
+      box-shadow: 0 0 0 3px #111, 0 3px 12px rgba(0,0,0,.38);
+    }
+    .pin.locked {
+      cursor: not-allowed;
+      filter: saturate(.55);
+    }
+    .pin span { rotate: 45deg; }
+
+    .report {
+      display: grid;
+      gap: 12px;
+    }
+    .report-floor {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--white);
+      break-inside: avoid;
+    }
+    .report-floor h3,
+    .report-list h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .report-floor-box {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .report-floor-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #fff;
+    }
+    .report-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #e60000;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #111, 0 3px 10px rgba(0,0,0,.35);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .report-list {
+      display: grid;
+      gap: 10px;
+    }
+    .report-record {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--white);
+      break-inside: avoid;
+    }
+    .report-record img {
+      width: 132px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--soft);
+    }
+    .report-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .report-photo {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      background: #fff;
+      position: relative;
+    }
+    .photo-number {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 34px;
+      border-radius: 999px;
+      background: #e60000;
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #111, 0 2px 8px rgba(0,0,0,.3);
+      font-size: 15px;
+      font-weight: 900;
+      z-index: 1;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .report-photo img {
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: var(--soft);
+    }
+    .report-photo-caption {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 5px;
+    }
+    .report-point {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #e60000;
+      color: #fff;
+      font-weight: 900;
+      margin-right: 6px;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .report-header {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f7faf8;
+    }
+    .signature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .signature {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 100px;
+      padding: 12px;
+      background: var(--white);
+    }
+    .signature b { display: block; margin-bottom: 34px; }
+    .notice {
+      background: var(--amber);
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: #6b5200;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .hidden { display: none; }
+    #photoInput, #floorInput, #jsonInput { display: none; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(80px);
+      background: #17201a;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 850;
+      transition: transform .22s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .grid2, .signature-grid { grid-template-columns: 1fr; }
+      .record { grid-template-columns: 78px 1fr; }
+      .record img { width: 78px; height: 78px; }
+      .report-record { grid-template-columns: 44px 1fr; }
+      .report-photos { grid-template-columns: 1fr 1fr; }
+      .report-photo img { max-height: 160px; }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      header, .steps, .panel:not(#step3), .panel-head .help, .actions, .mini-actions, .toast { display: none !important; }
+      body { background: white; }
+      main { padding: 0; }
+      .wrap { width: 100%; }
+      #step3 { display: block !important; border: 0; box-shadow: none; }
+      .panel-head { background: white; border-bottom: 2px solid #222; }
+      .record, .report-header, .signature, .report-floor, .report-record { break-inside: avoid; box-shadow: none; }
+      .body { padding: 12px 0; }
+      .report { gap: 10px; }
+      .report-header, .signature, .report-floor {
+        font-size: 12px;
+      }
+      .signature {
+        min-height: 78px;
+      }
+      .signature b {
+        margin-bottom: 22px;
+      }
+      .report-floor {
+        break-after: page;
+      }
+      .report-floor-box img {
+        max-height: 165mm;
+      }
+      .report-list {
+        break-before: page;
+      }
+      #reportRecords {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 124mm;
+        gap: 6mm;
+      }
+      .report-record {
+        display: contents;
+      }
+      .report-record > div:nth-child(2) {
+        display: contents;
+      }
+      .report-photos {
+        display: contents;
+      }
+      .report-record > div:first-child,
+      .report-record > div:nth-child(2) > .record-title,
+      .report-record > div:nth-child(2) > .meta {
+        display: none;
+      }
+      .report-photo {
+        display: flex;
+        flex-direction: column;
+        height: 124mm;
+        min-height: 0;
+        break-inside: avoid;
+        position: relative;
+      }
+      .report-photo img {
+        width: 100%;
+        height: 91mm;
+        min-height: 0;
+        object-fit: contain;
+        flex: 0 0 91mm;
+        max-height: none;
+      }
+      .report-photo-caption {
+        flex: 1;
+        font-size: 9pt;
+        line-height: 1.28;
+        overflow: visible;
+        padding-top: 2px;
+      }
+      .report-photo-caption.caption-long {
+        font-size: 8pt;
+        line-height: 1.22;
+      }
+      .report-photo-caption.caption-very-long {
+        font-size: 7pt;
+        line-height: 1.16;
+      }
+      #reportRecords .report-photo:nth-child(4n) {
+        break-after: page;
+      }
+      #reportRecords .help {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .password-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: linear-gradient(135deg, #edf6ef 0%, #ffffff 58%, #f7fbf8 100%);
+    }
+
+    .password-card {
+      width: min(420px, 100%);
+      background: #ffffff;
+      border: 1px solid #dce6df;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(31, 59, 42, .16);
+      padding: 24px;
+    }
+
+    .password-card h2 {
+      margin: 0 0 8px;
+      color: #1f5f36;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    .password-card p {
+      margin: 0 0 18px;
+      color: #65736b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .password-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    .password-row input {
+      width: 100%;
+      border: 1px solid #dce6df;
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 18px;
+      letter-spacing: .08em;
+    }
+
+    .password-row button {
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #ffffff;
+      background: #1f5f36;
+      font-weight: 850;
+    }
+
+    .password-error {
+      display: none;
+      margin-top: 10px;
+      color: #c53b3b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    body.is-locked > :not(.password-gate) {
+      display: none !important;
+    }
+
+  </style>
+</head>
+<body class="is-locked">
+
+  <div class="password-gate" id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+    <div class="password-card">
+      <h2 id="passwordTitle">入居前確認アプリ 試作品</h2>
+      <p>閲覧用パスワードを入力してください。今日の日付を西暦8桁で入力すると開きます。</p>
+      <div class="password-row">
+        <input id="passwordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="例：20260519" aria-label="閲覧用パスワード">
+        <button id="passwordButton" type="button">開く</button>
+      </div>
+      <div class="password-error" id="passwordError">パスワードが違います。今日の日付を西暦8桁で入力してください。</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1>入居前確認</h1>
+        <div class="sub">写真を先に残して、あとで場所と説明を整え、最後に印刷します</div>
+      </div>
+      <div class="badge" id="countBadge">0件</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="steps">
+      <button class="step-tab active" type="button" onclick="showStep(1)">1<span>写真を保存</span></button>
+      <button class="step-tab" type="button" onclick="showStep(2)">2<span>間取りに印を付ける</span></button>
+      <button class="step-tab" type="button" onclick="showStep(3)">3<span>確認資料を印刷</span></button>
+    </nav>
+
+    <section class="panel active" id="step1">
+      <div class="panel-head">
+        <h2>ステップ1：どの部屋の写真か、撮った日だけ残す</h2>
+        <div class="help">引越し当日はここだけで十分です。概要や間取りの印はあとで付けられます。</div>
+      </div>
+      <div class="body">
+        <div class="photo-box">
+          <img id="photoPreview" alt="選んだ写真">
+          <div class="empty" id="photoEmpty"><strong>写真を1枚追加</strong>傷・汚れ・設備の不具合などを撮ります</div>
+        </div>
+        <input id="photoInput" type="file" accept="image/*" capture="environment">
+        <button class="primary big" type="button" onclick="pickPhoto()">写真を追加</button>
+
+        <div class="grid2">
+          <label>
+            <span>項目名</span>
+            <input id="itemTitle" type="text" placeholder="例：洋室入口の床傷">
+          </label>
+          <label>
+            <span>部屋・場所</span>
+            <select id="room">
+              <option>玄関</option>
+              <option>キッチン</option>
+              <option>浴室</option>
+              <option>トイレ</option>
+              <option>洗面</option>
+              <option>リビング</option>
+              <option>洋室</option>
+              <option>和室</option>
+              <option>廊下</option>
+              <option>収納</option>
+              <option>ベランダ</option>
+              <option>その他</option>
+            </select>
+          </label>
+          <label>
+            <span>撮った日</span>
+            <input id="shotDate" type="date">
+          </label>
+          <label>
+            <span>写真の角度</span>
+            <select id="photoAngle">
+              <option>全体</option>
+              <option>接写</option>
+              <option>別角度</option>
+              <option>設備全体</option>
+              <option>その他</option>
+            </select>
+          </label>
+          <label>
+            <span>同じポイントに追加</span>
+            <select id="pointGroup" onchange="syncRoomWithPointGroup()"></select>
+          </label>
+        </div>
+        <div class="notice" id="pointGroupNotice">同じ項目名で保存すると、後から追加しても同じポイントに写真がまとまります。</div>
+        <button class="primary big" type="button" onclick="savePhotoRecord()">ステップ1として保存</button>
+
+        <div class="records" id="step1Records"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="step2">
+      <div class="panel-head">
+        <h2>ステップ2：間取りにポイントを打ち、概要を書く</h2>
+        <div class="help">落ち着いてからでOKです。写真ごとに「どこにある傷か」を間取り上で示します。</div>
+      </div>
+      <div class="body">
+        <div class="actions">
+          <button class="secondary" type="button" onclick="pickFloor()">間取り画像を追加</button>
+          <button class="ghost" type="button" onclick="clearFloor()">間取りを消す</button>
+          <input id="floorInput" type="file" accept="image/*">
+        </div>
+        <div class="floor-wrap" id="floorWrap" onclick="setPin(event)">
+          <div class="floor-empty" id="floorEmpty">間取り画像を追加すると、ここにポイントを打てます</div>
+          <img id="floorImage" alt="間取り画像">
+          <div id="pins"></div>
+        </div>
+        <div class="notice">写真を選んでから間取りをタップすると、その写真の場所として保存されます。置いたポイントは押したまま動かすと移動できます。</div>
+        <label>
+          <span>編集する写真</span>
+          <select id="editRecord" onchange="loadRecordForStep2()"></select>
+        </label>
+        <label>
+          <span>写真の概要</span>
+          <textarea id="summary" placeholder="例：リビング入口の床に細い線傷。入居時からあり。"></textarea>
+        </label>
+        <div class="actions">
+          <button class="primary" type="button" onclick="saveStep2()">ステップ2として保存</button>
+          <button class="secondary" type="button" onclick="lockCurrentPoint()">位置を確定</button>
+          <button class="ghost" type="button" onclick="unlockCurrentPoint()">確定を解除</button>
+        </div>
+        <div class="records" id="step2Records"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="step3">
+      <div class="panel-head">
+        <h2>ステップ3：入居前確認資料として印刷する</h2>
+        <div class="help">管理会社と同じ内容を持つための資料です。双方の確認日とサイン欄を入れています。</div>
+      </div>
+      <div class="body report">
+        <div class="report-header">
+          <div class="grid2">
+            <label>
+              <span>物件名・部屋番号</span>
+              <input id="propertyName" type="text" placeholder="例：日出ハイツ 101号室" oninput="saveReportInfo()">
+            </label>
+            <label>
+              <span>入居者名</span>
+              <input id="tenantName" type="text" placeholder="例：荒金 亜弓" oninput="saveReportInfo()">
+            </label>
+            <label>
+              <span>契約日</span>
+              <input id="contractDate" type="date" oninput="saveReportInfo()">
+            </label>
+            <label>
+              <span>作成日</span>
+              <input id="createdDate" type="date" oninput="saveReportInfo()">
+            </label>
+            <label>
+              <span>双方確認日</span>
+              <input id="signedDate" type="date" oninput="saveReportInfo()">
+            </label>
+          </div>
+        </div>
+        <div class="signature-grid">
+          <div class="signature"><b>入居者確認欄</b>署名：</div>
+          <div class="signature"><b>管理会社確認欄</b>署名：</div>
+        </div>
+        <div class="report-floor">
+          <h3>図面と確認ポイント</h3>
+          <div class="report-floor-box" id="reportFloorBox">
+            <div class="floor-empty" id="reportFloorEmpty">図面が未登録です。ステップ2で間取り画像を追加してください。</div>
+            <img id="reportFloorImage" alt="印刷用の図面">
+            <div id="reportPins"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" onclick="window.print()">印刷する</button>
+          <button class="secondary" type="button" onclick="exportData()">次のアプリ用にデータを書き出す</button>
+          <button class="secondary" type="button" onclick="pickJson()">書き出したデータを読み込む</button>
+          <input id="jsonInput" type="file" accept="application/json,.json">
+        </div>
+        <div class="report-list">
+          <h3>写真一覧</h3>
+          <div class="records" id="reportRecords"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "nyukyo_check_prototype_records_v1";
+    const FLOOR_KEY = "nyukyo_check_prototype_floor_v1";
+    const REPORT_KEY = "nyukyo_check_prototype_report_v1";
+    let records = loadJson(STORAGE_KEY, []);
+    let floorImage = localStorage.getItem(FLOOR_KEY) || "";
+    let selectedPhoto = "";
+    let currentStep = 1;
+    let draggingGroupId = "";
+    let draggingPinEl = null;
+    let draggingLastPin = null;
+
+    function loadJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; }
+      catch { return fallback; }
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      renderAll();
+    }
+
+    function normalizeRecords() {
+      records.forEach(record => {
+        if (!record.groupId) record.groupId = record.id;
+        if (!record.photoId) record.photoId = record.id;
+        if (!record.angle) record.angle = "全体";
+        if (!record.itemTitle) record.itemTitle = "";
+      });
+    }
+
+    function getPointGroups() {
+      const map = new Map();
+      records.forEach(record => {
+        const groupId = record.groupId || record.id;
+        if (!map.has(groupId)) {
+          map.set(groupId, {
+            id: groupId,
+            itemTitle: record.itemTitle || "",
+            room: record.room || "",
+            shotDate: record.shotDate || "",
+            summary: record.summary || "",
+            pin: record.pin || null,
+            locked: !!record.locked,
+            photos: []
+          });
+        }
+        const group = map.get(groupId);
+        if (!group.itemTitle && record.itemTitle) group.itemTitle = record.itemTitle;
+        if (!group.pin && record.pin) group.pin = record.pin;
+        if (!group.summary && record.summary) group.summary = record.summary;
+        if (record.locked) group.locked = true;
+        group.photos.push(record);
+      });
+      return Array.from(map.values());
+    }
+
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+      document.getElementById(`step${step}`).classList.add("active");
+      document.querySelectorAll(".step-tab").forEach((tab, index) => tab.classList.toggle("active", index === step - 1));
+      renderAll();
+    }
+
+    function pickPhoto() {
+      document.getElementById("photoInput").click();
+    }
+
+    function pickFloor() {
+      document.getElementById("floorInput").click();
+    }
+
+    function compressImage(file, maxWidth = 1200, quality = .82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = event => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round(height * maxWidth / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("photoInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      selectedPhoto = await compressImage(file);
+      const preview = document.getElementById("photoPreview");
+      preview.src = selectedPhoto;
+      preview.style.display = "block";
+      document.getElementById("photoEmpty").style.display = "none";
+      event.target.value = "";
+    });
+
+    document.getElementById("floorInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      floorImage = await compressImage(file, 1600, .85);
+      localStorage.setItem(FLOOR_KEY, floorImage);
+      event.target.value = "";
+      renderFloor();
+    });
+
+    document.getElementById("jsonInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        records = data.records || [];
+        if (data.floorImage) {
+          floorImage = data.floorImage;
+          localStorage.setItem(FLOOR_KEY, floorImage);
+        }
+        if (data.reportInfo) {
+          localStorage.setItem(REPORT_KEY, JSON.stringify(data.reportInfo));
+          loadReportInfo();
+        }
+        saveAll();
+        showToast("読み込みました");
+      } catch {
+        showToast("読み込めませんでした");
+      }
+      event.target.value = "";
+    });
+
+    function savePhotoRecord() {
+      if (!selectedPhoto) {
+        showToast("先に写真を追加してください");
+        return;
+      }
+      const groupSelect = document.getElementById("pointGroup");
+      const pointMode = groupSelect.value || "__auto__";
+      const existingGroupId = pointMode !== "__auto__" && pointMode !== "__new__" ? pointMode : "";
+      const typedItemTitle = document.getElementById("itemTitle").value.trim();
+      const selectedRoom = document.getElementById("room").value;
+      let existingGroup = getPointGroups().find(group => group.id === existingGroupId);
+      if (pointMode === "__auto__" && !existingGroup && typedItemTitle) {
+        existingGroup = getPointGroups().find(group =>
+          (group.itemTitle || "").trim() === typedItemTitle && (group.room || "") === selectedRoom
+        );
+      }
+      if (existingGroupId && !existingGroup) {
+        showToast("追加先のポイントが見つかりません。新しいポイントとして保存してください");
+        return;
+      }
+      const newId = String(Date.now());
+      records.unshift({
+        id: newId,
+        photoId: newId,
+        groupId: existingGroup ? existingGroup.id : newId,
+        photo: selectedPhoto,
+        itemTitle: existingGroup ? existingGroup.itemTitle : typedItemTitle,
+        room: existingGroup ? existingGroup.room : document.getElementById("room").value,
+        shotDate: document.getElementById("shotDate").value || today(),
+        angle: document.getElementById("photoAngle").value,
+        summary: existingGroup ? existingGroup.summary : "",
+        pin: existingGroup ? existingGroup.pin : null,
+        locked: existingGroup ? !!existingGroup.locked : false,
+        createdAt: new Date().toLocaleString("ja-JP")
+      });
+      selectedPhoto = "";
+      document.getElementById("photoPreview").removeAttribute("src");
+      document.getElementById("photoPreview").style.display = "none";
+      document.getElementById("photoEmpty").style.display = "block";
+      document.getElementById("shotDate").value = today();
+      saveAll();
+      document.getElementById("pointGroup").value = "__auto__";
+      syncRoomWithPointGroup();
+      showToast(existingGroup ? "同じ項目に写真を追加しました" : "ステップ1で保存しました");
+    }
+
+    function loadRecordForStep2() {
+      const groupId = document.getElementById("editRecord").value;
+      const group = getPointGroups().find(item => item.id === groupId);
+      document.getElementById("summary").value = group ? group.summary || "" : "";
+      renderPins();
+    }
+
+    function saveStep2() {
+      const groupId = document.getElementById("editRecord").value;
+      const groupRecords = records.filter(item => item.groupId === groupId);
+      if (!groupRecords.length) {
+        showToast("編集するポイントを選んでください");
+        return;
+      }
+      const summary = document.getElementById("summary").value.trim();
+      groupRecords.forEach(record => record.summary = summary);
+      saveAll();
+      showToast("ステップ2で保存しました");
+    }
+
+    function lockCurrentPoint() {
+      const groupId = document.getElementById("editRecord").value;
+      const groupRecords = records.filter(item => item.groupId === groupId);
+      if (!groupRecords.length) {
+        showToast("確定するポイントを選んでください");
+        return;
+      }
+      if (!groupRecords.some(record => record.pin)) {
+        showToast("先に図面にポイントを置いてください");
+        return;
+      }
+      groupRecords.forEach(record => record.locked = true);
+      saveAll();
+      showToast("位置を確定しました");
+    }
+
+    function unlockCurrentPoint() {
+      const groupId = document.getElementById("editRecord").value;
+      const groupRecords = records.filter(item => item.groupId === groupId);
+      if (!groupRecords.length) {
+        showToast("解除するポイントを選んでください");
+        return;
+      }
+      groupRecords.forEach(record => record.locked = false);
+      saveAll();
+      showToast("確定を解除しました");
+    }
+
+    function setPin(event) {
+      if (!floorImage) return;
+      if (event.target.closest(".pin")) return;
+      const groupId = document.getElementById("editRecord").value;
+      const pin = pointFromClient(event.clientX, event.clientY);
+      if (!pin) return;
+      moveGroupPin(groupId, pin, true);
+    }
+
+    function pointFromClient(clientX, clientY) {
+      const image = document.getElementById("floorImage");
+      const rect = image.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+      return {
+        x: Math.round(((clientX - rect.left) / rect.width) * 1000) / 10,
+        y: Math.round(((clientY - rect.top) / rect.height) * 1000) / 10
+      };
+    }
+
+    function moveGroupPin(groupId, pin, shouldRender = true) {
+      const groupRecords = records.filter(item => item.groupId === groupId);
+      if (!groupRecords.length) {
+        showToast("先にポイントを選んでください");
+        return false;
+      }
+      if (groupRecords.some(record => record.locked)) {
+        showToast("確定済みです。動かす場合は確定を解除してください");
+        return false;
+      }
+      groupRecords.forEach(record => record.pin = pin);
+      if (shouldRender) saveAll();
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      return true;
+    }
+
+    function startPinDrag(event, groupId) {
+      event.preventDefault();
+      event.stopPropagation();
+      const group = getPointGroups().find(item => item.id === groupId);
+      if (group && group.locked) {
+        document.getElementById("editRecord").value = groupId;
+        loadRecordForStep2();
+        showToast("確定済みです。動かす場合は確定を解除してください");
+        return;
+      }
+      draggingGroupId = groupId;
+      draggingPinEl = event.currentTarget;
+      draggingLastPin = null;
+      document.getElementById("editRecord").value = groupId;
+      loadRecordForStep2();
+      document.addEventListener("pointermove", dragPin);
+      document.addEventListener("pointerup", endPinDrag);
+      document.addEventListener("pointercancel", endPinDrag);
+    }
+
+    function dragPin(event) {
+      if (!draggingGroupId) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const pin = pointFromClient(event.clientX, event.clientY);
+      if (!pin) return;
+      draggingLastPin = pin;
+      if (draggingPinEl) {
+        draggingPinEl.style.left = `${pin.x}%`;
+        draggingPinEl.style.top = `${pin.y}%`;
+      }
+    }
+
+    function endPinDrag(event) {
+      if (!draggingGroupId) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (draggingLastPin) moveGroupPin(draggingGroupId, draggingLastPin, true);
+      draggingGroupId = "";
+      draggingPinEl = null;
+      draggingLastPin = null;
+      document.removeEventListener("pointermove", dragPin);
+      document.removeEventListener("pointerup", endPinDrag);
+      document.removeEventListener("pointercancel", endPinDrag);
+      showToast("ポイントを移動しました");
+    }
+
+    function deleteRecord(id) {
+      if (!confirm("この写真記録を削除しますか？")) return;
+      records = records.filter(item => item.id !== id);
+      saveAll();
+    }
+
+    function clearFloor() {
+      if (!floorImage) return;
+      if (!confirm("間取り画像を消しますか？写真の記録は残ります。")) return;
+      floorImage = "";
+      localStorage.removeItem(FLOOR_KEY);
+      records.forEach(record => record.pin = null);
+      saveAll();
+      renderFloor();
+    }
+
+    function renderAll() {
+      document.getElementById("countBadge").textContent = `${records.length}件`;
+      renderStep1Records();
+      renderGroupOptions();
+      renderEditOptions();
+      renderFloor();
+      renderStep2Records();
+      renderReportFloor();
+      renderReportRecords();
+    }
+
+    function renderStep1Records() {
+      const box = document.getElementById("step1Records");
+      box.innerHTML = records.length ? "" : '<div class="help">まだ写真はありません。</div>';
+      records.forEach((record, index) => box.appendChild(recordCard(record, index, false)));
+    }
+
+    function renderStep2Records() {
+      const box = document.getElementById("step2Records");
+      box.innerHTML = records.length ? "" : '<div class="help">ステップ1で写真を保存すると表示されます。</div>';
+      records.forEach((record, index) => box.appendChild(recordCard(record, index, true)));
+    }
+
+    function renderReportRecords() {
+      const box = document.getElementById("reportRecords");
+      box.innerHTML = records.length ? "" : '<div class="help">印刷する写真記録はまだありません。</div>';
+      getPointGroups().forEach((group, index) => box.appendChild(reportGroupCard(group, index)));
+    }
+
+    function recordCard(record, index, showPinStatus) {
+      const card = document.createElement("article");
+      card.className = "record";
+      const groupIndex = getPointGroups().findIndex(group => group.id === record.groupId);
+      const pinText = record.pin ? `図面ポイント ${groupIndex + 1}：${record.pin.x}% / ${record.pin.y}%` : "図面ポイント：未設定";
+      const lockedText = record.locked ? "確定済み" : "未確定";
+      card.innerHTML = `
+        <img src="${record.photo}" alt="記録写真 ${index + 1}">
+        <div>
+          <div class="record-title">P${groupIndex + 1} ${escapeHtml(record.itemTitle || record.room || "")}</div>
+          <div class="meta">撮った日：${escapeHtml(record.shotDate || "")}</div>
+          <div class="meta">角度：${escapeHtml(record.angle || "全体")}</div>
+          <div class="meta">位置：${lockedText}</div>
+          ${showPinStatus ? `<div class="meta">${pinText}</div>` : ""}
+          <div class="meta">${record.summary ? escapeHtml(record.summary) : "概要：未入力"}</div>
+          <div class="mini-actions">
+            <button class="secondary" type="button" onclick="selectForStep2('${record.id}')">ステップ2で編集</button>
+            <button class="danger" type="button" onclick="deleteRecord('${record.id}')">削除</button>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    function reportGroupCard(group, index) {
+      const card = document.createElement("article");
+      card.className = "report-record";
+      const pointLabel = group.pin ? `図面ポイント ${index + 1}` : "図面ポイント未設定";
+      const countClass = group.photos.length >= 5 ? "photo-count-many" : `photo-count-${group.photos.length}`;
+      const hasMultiplePhotos = group.photos.length > 1;
+      const photosHtml = group.photos.map((record, photoIndex) => {
+        const photoNumber = hasMultiplePhotos ? `${index + 1}-${photoIndex + 1}` : `${index + 1}`;
+        const captionTitle = hasMultiplePhotos
+          ? `図面ポイント ${index + 1} / 写真 ${photoNumber}`
+          : `図面ポイント ${index + 1}`;
+        const groupTitle = group.itemTitle || group.room || "";
+        const captionText = `${captionTitle} ${groupTitle} 角度：${record.angle || "全体"} / 撮った日：${record.shotDate || ""} 備考：${group.summary || "未入力"}`;
+        const captionClass = captionText.length > 180 ? "caption-very-long" : captionText.length > 105 ? "caption-long" : "";
+        return `
+        <div class="report-photo">
+          <div class="photo-number">${photoNumber}</div>
+          <img src="${record.photo}" alt="確認写真 ${index + 1}-${photoIndex + 1}">
+          <div class="report-photo-caption ${captionClass}">
+            <strong>${captionTitle}</strong> ${escapeHtml(groupTitle)}<br>
+            角度：${escapeHtml(record.angle || "全体")} / 撮った日：${escapeHtml(record.shotDate || "")}<br>
+            備考：${group.summary ? escapeHtml(group.summary) : "未入力"}
+          </div>
+        </div>
+      `;
+      }).join("");
+      card.innerHTML = `
+        <div>
+          <span class="report-point">${index + 1}</span>
+        </div>
+        <div>
+          <div class="record-title">${escapeHtml(group.itemTitle || group.room || "")}</div>
+          <div class="meta">${escapeHtml(pointLabel)}</div>
+          <div class="meta">概要：${group.summary ? escapeHtml(group.summary) : "未入力"}</div>
+          <div class="report-photos ${countClass}">${photosHtml}</div>
+        </div>
+      `;
+      return card;
+    }
+
+    function selectForStep2(id) {
+      const record = records.find(item => item.id === id);
+      showStep(2);
+      document.getElementById("editRecord").value = record ? record.groupId : id;
+      loadRecordForStep2();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderGroupOptions() {
+      const select = document.getElementById("pointGroup");
+      const current = select.value;
+      select.innerHTML = `
+        <option value="__auto__">同じ項目なら自動でまとめる</option>
+        <option value="__new__">必ず新しいポイントとして保存</option>
+      `;
+      getPointGroups().forEach((group, index) => {
+        const option = document.createElement("option");
+        option.value = group.id;
+        option.textContent = `P${index + 1} ${group.itemTitle || group.room || ""} に写真を追加`;
+        select.appendChild(option);
+      });
+      if ([...select.options].some(option => option.value === current)) select.value = current;
+      syncRoomWithPointGroup();
+    }
+
+    function syncRoomWithPointGroup() {
+      const select = document.getElementById("pointGroup");
+      const room = document.getElementById("room");
+      const notice = document.getElementById("pointGroupNotice");
+      const pointMode = select.value || "__auto__";
+      const groupId = pointMode !== "__auto__" && pointMode !== "__new__" ? pointMode : "";
+      const group = getPointGroups().find(item => item.id === groupId);
+
+      if (group) {
+        document.getElementById("itemTitle").value = group.itemTitle || "";
+        room.value = group.room || room.value;
+        room.disabled = true;
+        notice.textContent = `P${getPointGroups().findIndex(item => item.id === group.id) + 1} に追加します。項目名と部屋・場所は既存の内容で保存されます。`;
+      } else {
+        room.disabled = false;
+        notice.textContent = pointMode === "__new__"
+          ? "今回は同じ項目名があっても、新しいポイントとして保存します。"
+          : "同じ項目名で保存すると、後から追加しても同じポイントに写真がまとまります。";
+      }
+    }
+
+    function renderEditOptions() {
+      const select = document.getElementById("editRecord");
+      const current = select.value;
+      select.innerHTML = "";
+      getPointGroups().forEach((group, index) => {
+        const option = document.createElement("option");
+        option.value = group.id;
+        option.textContent = `P${index + 1}. ${group.itemTitle || group.room} / 写真${group.photos.length}枚`;
+        select.appendChild(option);
+      });
+      if (getPointGroups().some(group => group.id === current)) select.value = current;
+      if (!select.value && getPointGroups()[0]) select.value = getPointGroups()[0].id;
+      loadRecordForStep2();
+    }
+
+    function renderFloor() {
+      const img = document.getElementById("floorImage");
+      const empty = document.getElementById("floorEmpty");
+      if (floorImage) {
+        img.src = floorImage;
+        img.style.display = "block";
+        empty.style.display = "none";
+      } else {
+        img.removeAttribute("src");
+        img.style.display = "none";
+        empty.style.display = "block";
+      }
+      renderPins();
+    }
+
+    function renderPins() {
+      const pins = document.getElementById("pins");
+      pins.innerHTML = "";
+      if (!floorImage) return;
+      const selectedId = document.getElementById("editRecord").value;
+      getPointGroups().forEach((group, index) => {
+        if (!group.pin) return;
+        const pin = document.createElement("div");
+        pin.className = "pin" + (group.id === selectedId ? " selected" : "") + (group.locked ? " locked" : "");
+        pin.style.left = `${group.pin.x}%`;
+        pin.style.top = `${group.pin.y}%`;
+        pin.style.background = group.id === selectedId ? "var(--red)" : "var(--blue)";
+        pin.innerHTML = `<span>${index + 1}</span>`;
+        pin.addEventListener("pointerdown", event => startPinDrag(event, group.id));
+        pins.appendChild(pin);
+      });
+    }
+
+    function renderReportFloor() {
+      const img = document.getElementById("reportFloorImage");
+      const empty = document.getElementById("reportFloorEmpty");
+      const pins = document.getElementById("reportPins");
+      pins.innerHTML = "";
+
+      if (!floorImage) {
+        img.removeAttribute("src");
+        img.style.display = "none";
+        empty.style.display = "block";
+        return;
+      }
+
+      img.src = floorImage;
+      img.style.display = "block";
+      empty.style.display = "none";
+
+      getPointGroups().forEach((group, index) => {
+        if (!group.pin) return;
+        const pin = document.createElement("div");
+        pin.className = "report-pin";
+        pin.style.left = `${group.pin.x}%`;
+        pin.style.top = `${group.pin.y}%`;
+        pin.textContent = index + 1;
+        pins.appendChild(pin);
+      });
+    }
+
+    function saveReportInfo() {
+      localStorage.setItem(REPORT_KEY, JSON.stringify({
+        propertyName: document.getElementById("propertyName").value,
+        tenantName: document.getElementById("tenantName").value,
+        contractDate: document.getElementById("contractDate").value,
+        createdDate: document.getElementById("createdDate").value,
+        signedDate: document.getElementById("signedDate").value
+      }));
+    }
+
+    function loadReportInfo() {
+      const info = loadJson(REPORT_KEY, {});
+      document.getElementById("propertyName").value = info.propertyName || "";
+      document.getElementById("tenantName").value = info.tenantName || "";
+      document.getElementById("contractDate").value = info.contractDate || "";
+      document.getElementById("createdDate").value = info.createdDate || info.confirmDate || "";
+      document.getElementById("signedDate").value = info.signedDate || "";
+    }
+
+    function exportData() {
+      const data = {
+        app: "nyukyo-check-prototype",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        reportInfo: loadJson(REPORT_KEY, {}),
+        floorImage,
+        records
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `nyukyo-check-${today()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function pickJson() {
+      document.getElementById("jsonInput").click();
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.getElementById("shotDate").value = today();
+    normalizeRecords();
+    loadReportInfo();
+    renderAll();
+  </script>
+
+  <script>
+    (() => {
+      const gate = document.getElementById("passwordGate");
+      const input = document.getElementById("passwordInput");
+      const button = document.getElementById("passwordButton");
+      const error = document.getElementById("passwordError");
+
+      function todayPassword() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        return String(yyyy) + mm + dd;
+      }
+
+      function unlock() {
+        if (input.value.trim() === todayPassword()) {
+          document.body.classList.remove("is-locked");
+          gate.remove();
+          sessionStorage.setItem("nyukyoCheckUnlocked", todayPassword());
+          return;
+        }
+        error.style.display = "block";
+        input.select();
+      }
+
+      if (sessionStorage.getItem("nyukyoCheckUnlocked") === todayPassword()) {
+        document.body.classList.remove("is-locked");
+        gate.remove();
+        return;
+      }
+
+      button.addEventListener("click", unlock);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") unlock();
+      });
+      input.focus();
+    })();
+  </script>
+
+</body>
+</html>
